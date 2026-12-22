@@ -16,17 +16,37 @@ The inherited BOM also lists modules outside this build, so avoid importing it
 to manage unrelated tooling. The `dev` profile excludes documentation and the
 separate OSGi integration suite.
 
-## Publish to Atlassian
+## Release to Atlassian Artifactory
 
-1. Start from the latest `2.3.9-atlassian` branch, based on upstream tag `2.3.9-RI`.
-2. Use a reviewed, clean release commit. Keep all reactor versions aligned
-   at `2.3.9-atlassian-N`. Run the local staging check above on that commit.
-3. Configure Maven credentials in `~/.m2/settings.xml` for `atlassian-3rdparty`
-   (releases) or `atlassian-3rdparty-snapshot` (snapshots). The repository URLs
-   are in [the parent BOM](jaxb-ri/boms/bom/pom.xml).
-4. With release approval, run `./push-atlassian.sh --deploy`. Verify the POMs
-   and JARs in Artifactory before tagging the release commit with the published
-   version. Advance the branch to the next `2.3.9-atlassian-N-SNAPSHOT`.
+Start with a clean, up-to-date checkout of `2.3.9-atlassian` and Git push
+access to `atlassian-forks/jaxb-ri`. Configure the `atlassian-3rdparty` server
+in `~/.m2/settings.xml`. Use JDK 11 and Maven 3.9.x for both commands.
+
+From the Git checkout root, enter the Maven project and verify the toolchain.
+
+```sh
+cd jaxb-ri
+mvn -version
+mvn release:prepare
+```
+
+Check the proposed versions and tag before accepting them. For example,
+`2.3.9-atlassian-1-SNAPSHOT` releases as `2.3.9-atlassian-1` with the same tag
+and advances to `2.3.9-atlassian-2-SNAPSHOT`. Preparation runs the runtime
+checks and pushes the release commit, tag and next development commit.
+
+After successful preparation, run this in the same directory with the generated
+`release.properties` intact.
+
+```sh
+mvn release:perform
+```
+
+Maven checks out the tag and deploys the runtime artifacts and supporting POMs
+to the [release repository](https://packages.atlassian.com/artifactory/maven-3rdparty-local).
+Verify the published artifacts before updating consumers. If publication fails,
+check the tag and any partial uploads before retrying. Do not prepare the same
+release again or deploy the development snapshot.
 
 [//]: # " Copyright (c) 2018, 2021 Oracle and/or its affiliates. All rights reserved. "
 [//]: # "  "

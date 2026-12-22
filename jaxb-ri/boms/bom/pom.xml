@@ -31,6 +31,13 @@
     <description>JAXB Bill of Materials (BOM)</description>
     <url>https://eclipse-ee4j.github.io/jaxb-ri/</url>
 
+    <scm>
+        <connection>scm:git:ssh://git@github.com/atlassian-forks/jaxb-ri</connection>
+        <developerConnection>scm:git:ssh://git@github.com/atlassian-forks/jaxb-ri.git</developerConnection>
+        <url>https://github.com/atlassian-forks/jaxb-ri.git</url>
+        <tag>HEAD</tag>
+    </scm>
+
     <distributionManagement>
         <repository>
             <id>atlassian-3rdparty</id>

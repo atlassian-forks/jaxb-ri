@@ -33,9 +33,9 @@
 
     <url>https://eclipse-ee4j.github.io/jaxb-ri</url>
     <scm>
-        <connection>scm:git:ssh://git@github.com/eclipse-ee4j/jaxb-ri</connection>
-        <developerConnection>scm:git:ssh://git@github.com/eclipse-ee4j/jaxb-ri.git</developerConnection>
-        <url>https://github.com/eclipse-ee4j/jaxb-ri.git</url>
+        <connection>scm:git:ssh://git@github.com/atlassian-forks/jaxb-ri</connection>
+        <developerConnection>scm:git:ssh://git@github.com/atlassian-forks/jaxb-ri.git</developerConnection>
+        <url>https://github.com/atlassian-forks/jaxb-ri.git</url>
         <tag>HEAD</tag>
     </scm>
 
@@ -142,6 +142,18 @@
     <build>
         <pluginManagement>
             <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-release-plugin</artifactId>
+                    <version>3.3.1</version>
+                    <configuration combine.self="override">
+                        <autoVersionSubmodules>true</autoVersionSubmodules>
+                        <tagNameFormat>@{project.version}</tagNameFormat>
+                        <preparationGoals>clean verify</preparationGoals>
+                        <goals>clean deploy</goals>
+                        <arguments>-Ddev -pl :jaxb-impl -am -DdeployAtEnd=true</arguments>
+                    </configuration>
+                </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-clean-plugin</artifactId>

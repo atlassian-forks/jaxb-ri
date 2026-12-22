@@ -34,10 +34,7 @@
     <url>https://eclipse-ee4j.github.io/jaxb-ri/</url>
 
     <properties>
-        <codemodel.version>${project.version}</codemodel.version>
         <dtd-parser.version>1.4.5</dtd-parser.version>
-        <relaxng.version>${project.version}</relaxng.version>
-        <xsom.version>${project.version}</xsom.version>
         <ant.version>1.10.14</ant.version>
     </properties>
 
@@ -46,13 +43,13 @@
             <dependency>
                 <groupId>com.sun.xml.bind.external</groupId>
                 <artifactId>rngom</artifactId>
-                <version>${relaxng.version}</version>
+                <version>${project.version}</version>
             </dependency>
             <!-- Dependencies -->
             <dependency>
                 <groupId>org.glassfish.jaxb</groupId>
                 <artifactId>xsom</artifactId>
-                <version>${xsom.version}</version>
+                <version>${project.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.sun.xml.dtd-parser</groupId>
@@ -67,7 +64,7 @@
             <dependency>
                 <groupId>org.glassfish.jaxb</groupId>
                 <artifactId>codemodel</artifactId>
-                <version>${codemodel.version}</version>
+                <version>${project.version}</version>
             </dependency>
 
             <dependency>
@@ -84,7 +81,7 @@
             <dependency> <!-- xjc dependency... needed to be specified for xjc maven-dependency-plugin -->
                 <groupId>com.sun.xml.bind.external</groupId>
                 <artifactId>relaxng-datatype</artifactId>
-                <version>${relaxng.version}</version>
+                <version>${project.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
