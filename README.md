@@ -1,3 +1,33 @@
+# Atlassian JAXB RI 2.3.9
+
+This fork preserves the Java 8 bytecode target and the `javax.xml.bind` API.
+
+## Build and stage
+
+Use JDK 11 and Maven 3.9.x. Run `./push-atlassian.sh --local` from the checkout.
+The default is local staging. Maven runs the runtime tests and writes a file
+repository under `jaxb-ri/target/atlassian-repository`. Check the POMs, source
+JARs and binaries for `org.glassfish.jaxb:jaxb-runtime`,
+`com.sun.xml.bind:jaxb-impl` and `org.glassfish.jaxb:txw2`. The implementation
+JAR bundles the runtime and should contain its updated Maven metadata.
+
+The release includes the six supporting POMs. It targets runtime consumers only.
+The inherited BOM also lists modules outside this build, so avoid importing it
+to manage unrelated tooling. The `dev` profile excludes documentation and the
+separate OSGi integration suite.
+
+## Publish to Atlassian
+
+1. Start from the latest `2.3.9-atlassian` branch, based on upstream tag `2.3.9-RI`.
+2. Use a reviewed, clean release commit. Keep all reactor versions aligned
+   at `2.3.9-atlassian-N`. Run the local staging check above on that commit.
+3. Configure Maven credentials in `~/.m2/settings.xml` for `atlassian-3rdparty`
+   (releases) or `atlassian-3rdparty-snapshot` (snapshots). The repository URLs
+   are in [the parent BOM](jaxb-ri/boms/bom/pom.xml).
+4. With release approval, run `./push-atlassian.sh --deploy`. Verify the POMs
+   and JARs in Artifactory before tagging the release commit with the published
+   version. Advance the branch to the next `2.3.9-atlassian-N-SNAPSHOT`.
+
 [//]: # " Copyright (c) 2018, 2021 Oracle and/or its affiliates. All rights reserved. "
 [//]: # "  "
 [//]: # " This program and the accompanying materials are made available under the "
