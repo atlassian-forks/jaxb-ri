@@ -10,6 +10,8 @@
 
 package com.sun.xml.bind.unmarshaller;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.Enumeration;
 
 import javax.xml.bind.ValidationEventLocator;
@@ -23,7 +25,6 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
-import org.w3c.dom.NodeList;
 import org.w3c.dom.ProcessingInstruction;
 import org.xml.sax.ContentHandler;
 import org.xml.sax.Locator;
@@ -147,15 +148,19 @@ public class DOMScanner implements LocatorEx,InfosetScanner/*<Node> --- but can'
         scan(e);
     }
     
-    /**
-     * Recursively visit ancestors and build up {@link NamespaceSupport} oject.
-     */
     private void buildNamespaceSupport(NamespaceSupport nss, Node node) {
-        if(node==null || node.getNodeType()!=Node.ELEMENT_NODE)
-            return;
-            
-        buildNamespaceSupport( nss, node.getParentNode() );
-        
+        Deque<Node> ancestors = new ArrayDeque<>();
+        while (node != null && node.getNodeType() == Node.ELEMENT_NODE) {
+            ancestors.push(node);
+            node = node.getParentNode();
+        }
+        // Apply declarations from the root down so closer ancestors win.
+        while (!ancestors.isEmpty()) {
+            declareNamespaces(nss, ancestors.pop());
+        }
+    }
+
+    private void declareNamespaces(NamespaceSupport nss, Node node) {
         nss.pushContext();
         NamedNodeMap atts = node.getAttributes();
         for( int i=0; i<atts.getLength(); i++ ) {
@@ -174,7 +179,29 @@ public class DOMScanner implements LocatorEx,InfosetScanner/*<Node> --- but can'
     /**
      * Visits an element and its subtree.
      */
-    public void visit( Element e ) throws SAXException {
+    public void visit( Element root ) throws SAXException {
+        Deque<Element> parents = new ArrayDeque<>();
+        startElement(root);
+        Node node = root.getFirstChild();
+        while (node != null || !parents.isEmpty()) {
+            if (node == null) {
+                Element parent = parents.pop();
+                endElement(parent);
+                node = parent.getNextSibling();
+            } else if (node.getNodeType() == Node.ELEMENT_NODE) {
+                Element child = (Element) node;
+                startElement(child);
+                parents.push(child);
+                node = child.getFirstChild();
+            } else {
+                visitLeaf(node);
+                node = node.getNextSibling();
+            }
+        }
+        endElement(root);
+    }
+
+    private void startElement(Element e) throws SAXException {
         setCurrentLocation( e );
         final NamedNodeMap attributes = e.getAttributes();
         
@@ -220,18 +247,16 @@ public class DOMScanner implements LocatorEx,InfosetScanner/*<Node> --- but can'
         String qname = e.getTagName();
         if(local==null) local = qname;
         receiver.startElement( uri, local, qname, atts );
-        
-        // visit its children
-        NodeList children = e.getChildNodes();
-        int clen = children.getLength();
-        for( int i=0; i<clen; i++ )
-            visit(children.item(i));
-        
-        
-        
-        setCurrentLocation( e );
-        receiver.endElement( uri, local, qname );
-        
+    }
+
+    private void endElement(Element e) throws SAXException {
+        setCurrentLocation(e);
+        String uri = e.getNamespaceURI();
+        String local = e.getLocalName();
+        receiver.endElement(uri == null ? "" : uri, local == null ? e.getTagName() : local, e.getTagName());
+
+        NamedNodeMap attributes = e.getAttributes();
+        int len = attributes == null ? 0 : attributes.getLength();
         // call the endPrefixMapping method
         for( int i=len-1; i>=0; i-- ) {
             Attr a = (Attr)attributes.item(i);
@@ -245,7 +270,7 @@ public class DOMScanner implements LocatorEx,InfosetScanner/*<Node> --- but can'
         }
     }
     
-    private void visit( Node n ) throws SAXException {
+    private void visitLeaf( Node n ) throws SAXException {
         setCurrentLocation( n );
         
         // if a case statement gets too big, it should be made into a separate method.
@@ -254,9 +279,6 @@ public class DOMScanner implements LocatorEx,InfosetScanner/*<Node> --- but can'
         case Node.TEXT_NODE:
             String value = n.getNodeValue();
             receiver.characters( value.toCharArray(), 0, value.length() );
-            break;
-        case Node.ELEMENT_NODE:
-            visit( (Element)n );
             break;
         case Node.ENTITY_REFERENCE_NODE:
             receiver.skippedEntity(n.getNodeName());
