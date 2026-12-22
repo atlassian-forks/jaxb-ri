@@ -11,21 +11,20 @@
 
 -->
 
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
         <groupId>org.eclipse.ee4j</groupId>
         <artifactId>project</artifactId>
         <version>1.0.8</version>
-        <relativePath/>
+        <relativePath />
     </parent>
 
     <groupId>com.sun.xml.bind.mvn</groupId>
     <artifactId>jaxb-external-parent</artifactId>
     <packaging>pom</packaging>
-    <version>2.3.9-atlassian-1-SNAPSHOT</version>
+    <version>2.3.9-atlassian-1</version>
     <name>JAXB External parent</name>
     <description>JAXB External parent module. Contains sources for external components.</description>
     <url>https://eclipse-ee4j.github.io/jaxb-ri/</url>
@@ -61,7 +60,7 @@
         <copyright.scmonly>true</copyright.scmonly>
         <copyright.template>${project.build.commonResourcesDirectory}/config/copyright.txt</copyright.template>
         <copyright.update>false</copyright.update>
-        <spotbugs.exclude/>
+        <spotbugs.exclude />
         <spotbugs.skip>false</spotbugs.skip>
         <spotbugs.threshold>High</spotbugs.threshold>
         <spotbugs.version>4.7.3.6</spotbugs.version>
@@ -216,7 +215,7 @@
                         <requireMavenVersion>
                             <version>[3.6.0,)</version>
                         </requireMavenVersion>
-                        <DependencyConvergence/>
+                        <DependencyConvergence />
                     </rules>
                 </configuration>
             </plugin>
@@ -387,4 +386,8 @@
         </plugins>
     </build>
 
+
+  <scm>
+    <tag>2.3.9-atlassian-1</tag>
+  </scm>
 </project>

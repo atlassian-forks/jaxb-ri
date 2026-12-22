@@ -11,15 +11,13 @@
 
 -->
 
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
         <groupId>com.sun.xml.bind.mvn</groupId>
         <artifactId>jaxb-docs-parent</artifactId>
-        <version>2.3.9-atlassian-1-SNAPSHOT</version>
+        <version>2.3.9-atlassian-1</version>
     </parent>
 
     <groupId>com.sun.xml.bind</groupId>
@@ -40,17 +38,17 @@
                     <execution>
                         <configuration>
                             <target>
-                                <echo message="Preparing char entities"/>
-                                <mkdir dir="${src.dir}"/>
+                                <echo message="Preparing char entities" />
+                                <mkdir dir="${src.dir}" />
                                 <copy todir="${src.dir}">
-                                    <fileset dir="src/docbook"/>
+                                    <fileset dir="src/docbook" />
                                 </copy>
-                                <replace file="${src.dir}/docbook.ent" token="$version" value="${project.version}"/>
-                                <replace file="${src.dir}/docbook.ent" token="$repository" value="${javanet.repository.id}"/>
+                                <replace file="${src.dir}/docbook.ent" token="$version" value="${project.version}" />
+                                <replace file="${src.dir}/docbook.ent" token="$repository" value="${javanet.repository.id}" />
 
-                                <replace file="${src.dir}/docbook.ent" token="$release.spec.version" value="${release.spec.version}"/>
-                                <replace file="${src.dir}/docbook.ent" token="$release.impl.version.suffix" value="${release.impl.version.suffix}"/>
-                                <replace file="${src.dir}/docbook.ent" token="$release.impl.version" value="${release.impl.version}"/>
+                                <replace file="${src.dir}/docbook.ent" token="$release.spec.version" value="${release.spec.version}" />
+                                <replace file="${src.dir}/docbook.ent" token="$release.impl.version.suffix" value="${release.impl.version.suffix}" />
+                                <replace file="${src.dir}/docbook.ent" token="$release.impl.version" value="${release.impl.version}" />
                             </target>
                         </configuration>
                         <id>process-entities</id>

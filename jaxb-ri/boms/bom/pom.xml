@@ -11,20 +11,19 @@
 
 -->
 
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
         <groupId>org.eclipse.ee4j</groupId>
         <artifactId>project</artifactId>
         <version>1.0.8</version>
-        <relativePath/>
+        <relativePath />
     </parent>
 
     <groupId>org.glassfish.jaxb</groupId>
     <artifactId>jaxb-bom</artifactId>
-    <version>2.3.9-atlassian-1-SNAPSHOT</version>
+    <version>2.3.9-atlassian-1</version>
 
     <packaging>pom</packaging>
     <name>JAXB BOM</name>
@@ -35,7 +34,7 @@
         <connection>scm:git:ssh://git@github.com/atlassian-forks/jaxb-ri</connection>
         <developerConnection>scm:git:ssh://git@github.com/atlassian-forks/jaxb-ri.git</developerConnection>
         <url>https://github.com/atlassian-forks/jaxb-ri.git</url>
-        <tag>HEAD</tag>
+        <tag>2.3.9-atlassian-1</tag>
     </scm>
 
     <distributionManagement>

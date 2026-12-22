@@ -11,20 +11,19 @@
 
 -->
 
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
         <groupId>com.sun.xml.bind</groupId>
         <artifactId>jaxb-bom-ext</artifactId>
-        <version>2.3.9-atlassian-1-SNAPSHOT</version>
+        <version>2.3.9-atlassian-1</version>
         <relativePath>boms/bom-ext/pom.xml</relativePath>
     </parent>
 
     <groupId>com.sun.xml.bind.mvn</groupId>
     <artifactId>jaxb-parent</artifactId>
-    <version>2.3.9-atlassian-1-SNAPSHOT</version>
+    <version>2.3.9-atlassian-1</version>
     <packaging>pom</packaging>
     <name>Jakarta XML Binding Implementation</name>
     <description>
@@ -36,7 +35,7 @@
         <connection>scm:git:ssh://git@github.com/atlassian-forks/jaxb-ri</connection>
         <developerConnection>scm:git:ssh://git@github.com/atlassian-forks/jaxb-ri.git</developerConnection>
         <url>https://github.com/atlassian-forks/jaxb-ri.git</url>
-        <tag>HEAD</tag>
+        <tag>2.3.9-atlassian-1</tag>
     </scm>
 
     <licenses>
@@ -78,7 +77,7 @@
         <copyright.scmonly>true</copyright.scmonly>
         <copyright.template>${project.build.commonResourcesDirectory}/config/copyright.txt</copyright.template>
         <copyright.update>false</copyright.update>
-        <spotbugs.exclude/>
+        <spotbugs.exclude />
         <spotbugs.skip>false</spotbugs.skip>
         <spotbugs.threshold>Low</spotbugs.threshold>
         <spotbugs.version>4.7.3.6</spotbugs.version>
@@ -120,8 +119,7 @@
             </dependency>
             <!-- JDK dependencies -->
             <dependency>
-                <!-- required by com.sun.tools.xjc.Options on JDK < 9
-               (com.sun.org.apache.xml.internal.resolver.CatalogManager
+                <!-- required by com.sun.tools.xjc.Options on JDK < 9 (com.sun.org.apache.xml.internal.resolver.CatalogManager
                 com.sun.org.apache.xml.internal.resolver.tools.CatalogResolver) -->
                 <groupId>com.sun.org.apache.xml.internal</groupId>
                 <artifactId>resolver</artifactId>
@@ -439,7 +437,7 @@
                         <requireMavenVersion>
                             <version>[3.6.0,)</version>
                         </requireMavenVersion>
-                        <DependencyConvergence/>
+                        <DependencyConvergence />
                     </rules>
                 </configuration>
             </plugin>

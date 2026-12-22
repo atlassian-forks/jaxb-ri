@@ -18,12 +18,12 @@
         <groupId>org.eclipse.ee4j</groupId>
         <artifactId>project</artifactId>
         <version>1.0.8</version>
-        <relativePath/>
+        <relativePath />
     </parent>
 
     <groupId>org.glassfish.jaxb</groupId>
     <artifactId>xsom</artifactId>
-    <version>2.3.9-atlassian-1-SNAPSHOT</version>
+    <version>2.3.9-atlassian-1</version>
 
     <name>XSOM</name>
     <description>XML Schema Object Model (XSOM) is a Java library that allows applications to easily parse XML Schema
@@ -268,7 +268,7 @@
                         <requireMavenVersion>
                             <version>[3.6.0,)</version>
                         </requireMavenVersion>
-                        <DependencyConvergence/>
+                        <DependencyConvergence />
                     </rules>
                 </configuration>
             </plugin>
@@ -464,4 +464,8 @@
         <!--</profile>-->
 
     </profiles>
+
+  <scm>
+    <tag>2.3.9-atlassian-1</tag>
+  </scm>
 </project>
